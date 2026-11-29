@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plantão Simulado | Casa da Esperança</title>
+<style>
+:root{--navy:#18324f;--blue:#2f628c;--gold:#d2a45b;--bg:#edf1f4;--ink:#25364a;--muted:#6e7d8d;--green:#2d805d;--red:#b64e4e;--line:#dce3e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:17px 22px;border-bottom:4px solid var(--gold)}
+.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{background:#fff;color:var(--navy);border-radius:12px;width:43px;height:43px;display:grid;place-items:center;font-size:23px}
+h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#dce7f0;font-size:12px}
+.badge{background:#294967;padding:8px 11px;border-radius:99px;font-size:12px;font-weight:bold}
+main{max-width:1180px;margin:22px auto;padding:0 14px 40px;display:grid;grid-template-columns:245px 1fr;gap:16px}
+.side,.content{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #142b4210}
+.side{padding:17px;height:max-content}.side h3{margin:0 0 12px;font-size:14px}
+.step{display:flex;align-items:center;gap:10px;padding:11px 9px;border-radius:10px;margin:4px 0;color:var(--muted);font-size:13px}
+.step.active{background:#eaf2f8;color:var(--navy);font-weight:bold}.step.done{color:var(--green)}
+.dot{width:25px;height:25px;border-radius:50%;background:#edf1f4;display:grid;place-items:center;font-size:11px;font-weight:bold;flex:none}.active .dot{background:var(--navy);color:#fff}.done .dot{background:#e1f2e9;color:var(--green)}
+.sidefoot{border-top:1px solid var(--line);padding-top:13px;margin-top:13px;font-size:12px;color:var(--muted);line-height:1.5}
+.content{padding:22px;min-height:620px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:bold}
+h2{margin:5px 0 7px;color:var(--navy);font-size:25px}
+.lead{color:var(--muted);line-height:1.5;margin:0 0 17px}
+.timer{background:#f5f7f9;border:1px solid var(--line);padding:9px 13px;border-radius:11px;font-weight:bold}
+.patient{background:#f5f8fa;border:1px solid var(--line);border-radius:13px;padding:14px;margin:14px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.patient strong{display:block;color:var(--navy);font-size:17px}.patient small{color:var(--muted)}
+.task{border:1px solid #e4e9ee;border-radius:13px;padding:17px;margin:14px 0}
+.task h3{margin:0 0 7px;font-size:16px}.task p{margin:0 0 13px;color:var(--muted);line-height:1.5;font-size:14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--navy);color:#fff}.soft{background:#eaf0f5;color:var(--navy)}.gold{background:var(--gold);color:#2d2619}
+.choice{background:#fff;border:1px solid #cfd9e2;color:var(--ink);text-align:left;width:100%;margin:5px 0;padding:13px}
+.choice:hover{border-color:var(--blue);background:#f6faff}
+.feedback{padding:12px 14px;border-radius:10px;margin:13px 0;line-height:1.45;font-size:14px;display:none}
+.feedback.good{display:block;background:#eaf6ef;color:#236849;border:1px solid #cce8d7}
+.feedback.bad{display:block;background:#fff0ef;color:#9e3939;border:1px solid #f0d0ce}
+.system{background:#172b43;color:#e8f0f6;border-radius:12px;padding:14px;margin:12px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.8}
+.system .syshead{color:#f2c879;font-weight:bold;border-bottom:1px solid #45576b;padding-bottom:7px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{background:#f7f9fb;border:1px solid var(--line);padding:11px;border-radius:9px;font-size:13px}.field b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:5px}
+.bar{height:7px;background:#e8edf1;border-radius:9px;overflow:hidden;margin-top:12px}.bar div{height:100%;background:var(--gold);width:0}
+.scoreline{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.scoreline b{color:var(--navy)}
+.hidden{display:none!important}.center{text-align:center;padding:35px 10px}.big{font-size:42px;font-weight:bold;color:var(--blue)}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{order:2}.content{order:1;min-height:0}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">✚</div><div><h1>PLANTÃO SIMULADO</h1><p>Treinamento prático • Jornada do paciente</p></div></div><div class="badge">CASA DA ESPERANÇA | AMBIENTE FICTÍCIO</div></div></header>
+<main>
+<aside class="side">
+<h3>JORNADA DO ATENDIMENTO</h3>
+<div id="steps"></div>
+<div class="sidefoot">Missão: conduzir um atendimento fictício com atenção, agilidade e segurança.<br><br><b>Regra de ouro:</b> na dúvida, pare e siga o protocolo institucional.</div>
+</aside>
+<section class="content">
+<div id="intro">
+<div class="eyebrow">SIMULAÇÃO INTERATIVA</div><h2>Seu plantão começa agora.</h2>
+<p class="lead">Você assumiu seu posto na unidade de diagnóstico. Um paciente acabou de chegar e precisa passar por todas as etapas do atendimento. Tome decisões, confira informações e evite falhas no processo.</p>
+<div class="patient"><div><small>PACIENTE DA SIMULAÇÃO</small><strong>Mariana Alves Ribeiro</strong><small>Cadastro fictício • Atendimento 006284</small></div><div><small>EXAME AGENDADO</small><strong>Ultrassom abdominal</strong><small>Horário: 08h20 • Unidade A</small></div></div>
+<div class="task"><h3>Como funciona?</h3><p>Você vai passar por seis etapas: recepção, identificação, sistemas, preparação, segurança do exame e finalização. Cada escolha gera um retorno e influencia sua pontuação.</p><p><b>Objetivo:</b> completar a jornada com o máximo de precisão, sem pular conferências importantes.</p></div>
+<button class="primary" id="begin">Iniciar atendimento →</button>
+<p class="note">Todos os nomes, números e cenários são inventados. A simulação é educativa e não substitui treinamento oficial, orientação profissional ou protocolos da instituição.</p>
+</div>
+<div id="play" class="hidden">
+<div class="toprow"><div><div class="eyebrow" id="phase">ETAPA 1 DE 6</div><h2 id="title"></h2></div><div class="timer">⭐ <span id="score">0</span> pontos</div></div>
+<p class="lead" id="desc"></p>
+<div id="scene"></div>
+<div id="feedback" class="feedback" aria-live="polite"></div>
+<div class="toprow"><div class="scoreline"><span>Decisões corretas: <b id="correct">0</b></span><span>Falhas: <b id="mistakes">0</b></span></div><button id="next" class="gold" disabled>Avançar etapa →</button></div>
+<div class="bar"><div id="progress"></div></div>
+</div>
+<div id="end" class="hidden center">
+<div class="eyebrow">FIM DO ATENDIMENTO SIMULADO</div><h2>Plantão concluído!</h2><div class="big" id="finalScore">0</div><p id="finalText" class="lead"></p>
+<div class="grid2"><div class="field"><b>Decisões corretas</b><span id="finalCorrect"></span></div><div class="field"><b>Falhas durante a jornada</b><span id="finalMistakes"></span></div></div>
+<div class="task" style="text-align:left"><h3>Feedback do treinamento</h3><p id="feedbackEnd"></p></div>
+<button class="primary" onclick="location.reload()">↻ Recomeçar simulação</button>
+</div>
+</section>
+</main>
+<script>
+const stages=[
+{title:"Recepção do paciente",desc:"Mariana chegou ao balcão. Confira o agendamento e conduza o primeiro contato.",scene:`
+<div class="patient"><div><small>AGENDA DO DIA</small><strong>Mariana Alves Ribeiro</strong><small>08h20 • Ultrassom abdominal</small></div><div><small>STATUS</small><strong style="color:#b17b2e">Aguardando recepção</strong></div></div>
+<div class="task"><h3>O que você faz primeiro?</h3><p>A paciente informa seu nome e diz que veio realizar o exame agendado.</p>
+<button class="choice" data-ok="1">A) Acolher a paciente e localizar o agendamento para iniciar a conferência.</button>
+<button class="choice" data-ok="0">B) Encaminhar diretamente para a sala para não atrasar a agenda.</button>
+<button class="choice" data-ok="0">C) Confirmar apenas o primeiro nome e marcar como presente.</button></div>` ,
+good:"Boa! Acolhimento e consulta ao agendamento iniciam o fluxo sem pular etapas.",bad:"Atenção: não encaminhe nem confirme presença sem realizar as conferências previstas."},
+{title:"Identificação segura",desc:"O cadastro foi localizado. Agora é necessário confirmar que o registro pertence à pessoa presente.",scene:`
+<div class="system"><div class="syshead">CADASTRO DE ATENDIMENTO • PRÉ-EXAME</div>Nome no cadastro: MARIANA ALVES RIBEIRO<br>Data de nascimento: 14/03/1988<br>Atendimento: 006284<br>Exame: Ultrassom abdominal</div>
+<div class="task"><h3>Qual é a conduta mais segura?</h3><p>Use os identificadores exigidos pelo protocolo institucional e peça à paciente que informe os dados, sem induzir as respostas.</p>
+<button class="choice" data-ok="1">A) Solicitar que a paciente informe os identificadores previstos e comparar com o cadastro.</button>
+<button class="choice" data-ok="0">B) Perguntar “Você é Mariana?” e aceitar o sim como confirmação.</button>
+<button class="choice" data-ok="0">C) Conferir somente o número da sala.</button></div>`,
+good:"Correto! A identificação deve usar os identificadores estabelecidos no protocolo, com conferência ativa.",bad:"Identificação segura não se baseia em confirmação por indução, sala ou aparência."},
+{title:"Conferência nos sistemas",desc:"Agora você precisa verificar se as informações do atendimento estão consistentes entre os sistemas.",scene:`
+<div class="grid2">
+<div class="system"><div class="syshead">TURING • ATENDIMENTO</div>Paciente: Mariana Alves Ribeiro<br>Código: 006284<br>Exame: Ultrassom abdominal<br>Status: Em atendimento</div>
+<div class="system"><div class="syshead">N-REPORT • LAUDOS</div>Paciente: Mariana Alves Ribeiro<br>Código: 006284<br>Exame: Ultrassom abdominal<br>Status: Sem laudo final</div>
+</div>
+<div class="task"><h3>Você encontrou alguma divergência?</h3><p>Compare nome, código e exame nos dois sistemas.</p>
+<button class="choice" data-ok="1">A) Os dados apresentados estão consistentes; prossigo conforme o fluxo.</button>
+<button class="choice" data-ok="0">B) O código é diferente, então posso corrigir manualmente sem validar.</button>
+<button class="choice" data-ok="0">C) Posso ignorar a conferência porque o nome parece correto.</button></div>`,
+good:"Muito bem! Nome, código e exame coincidem nos dois sistemas. A conferência visual evitou uma suposição.",bad:"Compare todos os campos relevantes. Não altere cadastro ou informação sem validação e autorização."},
+{title:"Preparação para o exame",desc:"A paciente está identificada e o exame está conferido. Antes de encaminhar, siga as orientações aplicáveis.",scene:`
+<div class="patient"><div><small>EXAME</small><strong>Ultrassom abdominal</strong><small>Orientações de preparo: verificar protocolo do exame</small></div></div>
+<div class="task"><h3>Qual é a próxima atitude?</h3><p>A equipe precisa confirmar se o preparo e as condições para realização estão adequados.</p>
+<button class="choice" data-ok="1">A) Conferir as orientações vigentes do exame e confirmar com a paciente conforme o protocolo.</button>
+<button class="choice" data-ok="0">B) Presumir que todo paciente conhece o preparo.</button>
+<button class="choice" data-ok="0">C) Inventar uma orientação se não lembrar do protocolo.</button></div>`,
+good:"Certo! Consulte a orientação institucional vigente e esclareça dúvidas sem improvisar.",bad:"Não improvise preparo ou orientação. Consulte o protocolo e acione a equipe responsável quando necessário."},
+{title:"Segurança no ambiente",desc:"Ao acompanhar a paciente, você percebe que ela está insegura ao caminhar e há objetos no trajeto.",scene:`
+<div class="task"><h3>Identifique o risco e escolha a conduta.</h3><p>Considere a prevenção de quedas, a higiene das mãos e a comunicação com a equipe.</p>
+<button class="choice" data-ok="1">A) Manter o trajeto livre, oferecer apoio conforme orientação, comunicar a equipe e higienizar as mãos nos momentos indicados.</button>
+<button class="choice" data-ok="0">B) Pedir que caminhe rápido para liberar o corredor.</button>
+<button class="choice" data-ok="0">C) Deixar os objetos no caminho e avisar somente depois do exame.</button></div>`,
+good:"Excelente! Você considerou o risco de queda, o ambiente seguro, a comunicação e a higiene das mãos.",bad:"A segurança começa antes do procedimento. Reduza riscos, comunique a equipe e siga as medidas de prevenção."},
+{title:"Finalização e conferência",desc:"O exame foi realizado. Antes de concluir o atendimento, é hora de verificar imagens, vínculo e status.",scene:`
+<div class="grid2">
+<div class="system"><div class="syshead">CORUS PIXEL • IMAGENS</div>Paciente: Mariana Alves Ribeiro<br>Atendimento: 006284<br>Imagens: recebidas<br>Vínculo: atendimento 006284</div>
+<div class="system"><div class="syshead">TURING / N-REPORT</div>Paciente: Mariana Alves Ribeiro<br>Atendimento: 006284<br>Laudo: aguardando fluxo de revisão<br>Status: não finalizado</div>
+</div>
+<div class="task"><h3>Como concluir corretamente?</h3><p>O status indica que o laudo ainda está no fluxo de revisão.</p>
+<button class="choice" data-ok="1">A) Conferir o vínculo das imagens e do atendimento; respeitar o fluxo de revisão e não marcar como finalizado antes da etapa autorizada.</button>
+<button class="choice" data-ok="0">B) Alterar o status para finalizado para encerrar mais rápido.</button>
+<button class="choice" data-ok="0">C) Anexar as imagens ao primeiro cadastro com nome parecido.</button></div>`,
+good:"Perfeito! Você respeitou o fluxo, conferiu o vínculo e não antecipou a finalização do laudo.",bad:"Nunca force status nem vincule imagens por semelhança de nome. Confira o atendimento e respeite as permissões do fluxo."}
+];
+let current=0,score=0,correct=0,mistakes=0,answered=false;
+const $=id=>document.getElementById(id);
+function drawSteps(){ $("steps").innerHTML=stages.map((s,i)=>`<div class="step ${i===current?'active':i<current?'done':''}"><span class="dot">${i<current?'✓':i+1}</span>${s.title}</div>`).join("");}
+function start(){ $("intro").classList.add("hidden");$("play").classList.remove("hidden");render();}
+function render(){
+ answered=false;drawSteps();let s=stages[current];
+ $("phase").textContent=`ETAPA ${current+1} DE ${stages.length}`;$("title").textContent=s.title;$("desc").textContent=s.desc;$("scene").innerHTML=s.scene;
+ $("feedback").className="feedback";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=current===stages.length-1?"Ver resultado →":"Avançar etapa →";
+ $("progress").style.width=(current/stages.length*100)+"%";
+ document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>answer(btn,s)));
+ $("score").textContent=score;$("correct").textContent=correct;$("mistakes").textContent=mistakes;
+}
+function answer(btn,s){
+ if(answered)return;answered=true;
+ const ok=btn.dataset.ok==="1";
+ if(ok){correct++;score+=100;btn.style.borderColor="#2d805d";btn.style.background="#eaf6ef";$("feedback").className="feedback good";$("feedback").textContent="✓ "+s.good;}
+ else{mistakes++;btn.style.borderColor="#b64e4e";btn.style.background="#fff0ef";$("feedback").className="feedback bad";$("feedback").textContent="✕ "+s.bad;
+ document.querySelectorAll(".choice").forEach(b=>{if(b.dataset.ok==="1"){b.style.borderColor="#2d805d";b.style.background="#eaf6ef";}});
+ }
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+ $("score").textContent=score;$("correct").textContent=correct;$("mistakes").textContent=mistakes;$("next").disabled=false;
+}
+function next(){if(!answered)return;current++;if(current>=stages.length){finish();return;}render();}
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");drawSteps();$("progress").style.width="100%";
+ $("finalScore").textContent=score+" pontos";$("finalCorrect").textContent=correct+" de 6";$("finalMistakes").textContent=mistakes;
+ $("finalText").textContent=correct===6?"Excelente! Você concluiu a jornada sem falhas.":correct>=4?"Bom trabalho! Revise os pontos de atenção e tente novamente.":"A prática ajuda a consolidar o fluxo. Revise os feedbacks e refaça a simulação.";
+ $("feedbackEnd").textContent=mistakes===0?"Você demonstrou atenção em todas as etapas simuladas. Continue seguindo os protocolos oficiais no trabalho.":"Revise especialmente as etapas em que houve escolhas incorretas. Na rotina real, pare, valide as informações e procure o responsável sempre que necessário.";
+}
+$("begin").addEventListener("click",start);$("next").addEventListener("click",next);
+</script>
+</body></html>
