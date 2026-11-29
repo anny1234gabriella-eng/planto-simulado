@@ -4,7 +4,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plantão Simulado | Casa da Esperança</title>
+<title>Plantao Simulado | Casa da Esperança</title>
 <style>
 :root{--navy:#18324f;--blue:#2f628c;--gold:#d2a45b;--bg:#edf1f4;--ink:#25364a;--muted:#6e7d8d;--green:#2d805d;--red:#b64e4e;--line:#dce3e9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
@@ -56,12 +56,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <aside class="side">
 <h3>JORNADA DO ATENDIMENTO</h3>
 <div id="steps"></div>
-<div class="sidefoot">Missão: conduzir um atendimento fictício com atenção, agilidade e segurança.<br><br><b>Regra de ouro:</b> na dúvida, pare e siga o protocolo institucional.</div>
+<div class="sidefoot">Missao: conduzir um atendimento fictício com atençao, agilidade e segurança.<br><br><b>Regra de ouro:</b> na dúvida, pare e siga o protocolo institucional.</div>
 </aside>
 <section class="content">
 <div id="intro">
-<div class="eyebrow">SIMULAÇÃO INTERATIVA</div><h2>Seu plantão começa agora.</h2>
-<p class="lead">Você assumiu seu posto na unidade de diagnóstico. Um paciente acabou de chegar e precisa passar por todas as etapas do atendimento. Tome decisões, confira informações e evite falhas no processo.</p>
+<div class="eyebrow">SIMULACAO INTERATIVA</div><h2>Seu plantão começa agora.</h2>
+<p class="lead">Você assumiu seu posto na unidade de diagnstico. Um paciente acabou de chegar e precisa passar por todas as etapas do atendimento. Tome decisoes, confira informações e evite falhas no processo.</p>
 <div class="patient"><div><small>PACIENTE DA SIMULAÇÃO</small><strong>Mariana Alves Ribeiro</strong><small>Cadastro fictício • Atendimento 006284</small></div><div><small>EXAME AGENDADO</small><strong>Ultrassom abdominal</strong><small>Horário: 08h20 • Unidade A</small></div></div>
 <div class="task"><h3>Como funciona?</h3><p>Você vai passar por seis etapas: recepção, identificação, sistemas, preparação, segurança do exame e finalização. Cada escolha gera um retorno e influencia sua pontuação.</p><p><b>Objetivo:</b> completar a jornada com o máximo de precisão, sem pular conferências importantes.</p></div>
 <button class="primary" id="begin">Iniciar atendimento →</button>
